@@ -1,0 +1,18 @@
+{
+    "name": "Portfolio DevContainer",
+    "image": "ghcr.io/lunei-solei-devcontainers/dotnet",
+    "initializeCommand": "sh .devcontainer/scripts/export-gpg-keys.sh .",
+    "features": {
+        "ghcr.io/lunei-solei-devcontainers/features/gpg-connect:latest": { }
+    },
+    "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/${localWorkspaceFolderBasename},type=bind",
+    "mounts": [
+        "source=${localEnv:XDG_RUNTIME_DIR}/gnupg/S.gpg-agent.extra,target=/run/gpg-host/S.gpg-agent.extra,type=bind"
+    ],
+    "runArgs": [
+        "--userns=keep-id:uid=1000,gid=1000",
+        "--security-opt",
+        "label=disable"
+    ]   
+}
